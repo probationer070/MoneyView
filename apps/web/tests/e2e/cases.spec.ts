@@ -11,7 +11,10 @@ test.describe("the cases list", () => {
   test("the sidebar links to it and it lists every stored case with its parent", async ({ page }) => {
     await mockCasesApi(page);
     await gotoCases(page);
-    await expect(page.getByRole("link", { name: "Cases", exact: true })).toBeVisible();
+    // 2026-11-28: the top-bar icon row is gone; the link lives in the ☰ panel.
+    await page.locator("#app-topnav").getByRole("button", { name: "Menu", exact: true }).click();
+    await expect(page.locator("#app-nav-panel").getByRole("link", { name: "Cases", exact: true })).toBeVisible();
+    await page.keyboard.press("Escape");
     await expect(page.getByTestId(/^case-row-/)).toHaveCount(3);
     const fork = page.getByTestId("case-row-2");
     await expect(fork.getByRole("link", { name: "AAPL higher margin" })).toHaveAttribute("href", "/cases/2");

@@ -26,6 +26,16 @@ reveal that; only checking the code did.
 
 An entry states what was true when it was written. Nothing updates it on its own.
 
+## 2026-11-28: removing the top-nav icon row broke six specs the test inventory missed
+
+Date: 2026-11-28
+Command: full `npx playwright test` after the top-nav cleanup (1017 passed, 6 failed, 26 skipped)
+Failure: `cases.spec.ts:11`, `decisions.spec.ts:10`, `valuation.spec.ts:12` ("the sidebar links to it") and `i18n.spec.ts:4,17,52` (nav relabel / Korean default / hydration) could not find their page link in the top bar.
+Root cause: the stage-3 inventory was built by grepping for the nav's accessible name ("Primary", `#app-topnav`). These six specs reach the icon links with a page-wide `page.getByRole("link", { name })`, which names no nav, so the grep missed them.
+Fix: the three "links to it" checks open ☰ and look for the link in `#app-nav-panel`; the i18n checks read `topnav-current` ("Market" / "시장"). The four files pass (86 passed). The full suite was not re-run after the fix.
+Files changed: `apps/web/tests/e2e/{cases,decisions,valuation,i18n}.spec.ts`.
+Prevention: when removing UI that tests locate by role and name, inventory by the element's accessible NAMES too (here every `nav.*` label in en/ko), not only by its container selector; or run the full suite before presenting the inventory.
+
 ## 2026-11-16: metric history gave 0.8% CRP to a caller already told assumptions were missing
 
 Date: 2026-11-16

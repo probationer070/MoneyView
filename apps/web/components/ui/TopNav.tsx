@@ -18,12 +18,6 @@ type MenuState = { path: string; group: string | null } | null;
 // M2: menu labels are bold ink in every state so they clear 4.5:1 on paper; sidebar-contrast.spec.ts pins weight 700.
 const PANEL_LINK = "flex items-center gap-3 rounded-[var(--radius-1)] px-3 py-2 type-body font-bold text-[var(--ink)] hover:bg-[var(--surface-raised)]";
 
-// D1: a label slides out to the right of its icon on hover or keyboard focus. The current page's label is always open.
-// Under reduced motion the width changes at once (motion-reduce:transition-none).
-const LABEL = "type-caption overflow-hidden whitespace-nowrap uppercase transition-[max-width,margin-left,opacity] duration-[var(--duration-normal)] ease-[var(--easing-emphasized)] motion-reduce:transition-none";
-const LABEL_OPEN = "ml-2 max-w-[12rem] opacity-100";
-const LABEL_SHUT = "ml-0 max-w-0 opacity-0 group-hover:ml-2 group-hover:max-w-[12rem] group-hover:opacity-100 group-focus-visible:ml-2 group-focus-visible:max-w-[12rem] group-focus-visible:opacity-100";
-
 export function TopNav() {
   const pathname = usePathname();
   const t = useT();
@@ -72,35 +66,10 @@ export function TopNav() {
           <span className="type-panel-title text-[var(--ink)]">MoneyView</span>
         </div>
 
-        {/* The menu cluster holds the icon row, ☰ and the panel. The logo and the language toggle
+        {/* The menu cluster holds the page name, ☰ and the panel. The logo and the language toggle
             stay outside it, so clicking the toggle never opens the panel. */}
         <div ref={zoneRef} data-testid="topnav-menu" className="relative flex h-full min-w-0 flex-1 items-center gap-2">
-          <nav aria-label={t("topnav.primary")} className="hidden h-full items-center gap-1 md:flex">
-            {NAV_ITEMS.map((item) => {
-              const isActive = item.href === current?.href;
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-label={t(item.key)}
-                  title={t(item.key)}
-                  aria-current={isActive ? "page" : undefined}
-                  onClick={close}
-                  className={clsx(
-                    "group flex h-8 items-center rounded-[var(--radius-1)] border-b-2 px-2 text-[var(--ink)] hover:bg-[var(--surface-raised)]",
-                    isActive ? "border-[var(--brand)] bg-[var(--surface-raised)]" : "border-transparent",
-                  )}
-                >
-                  <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />
-                  <span aria-hidden="true" className={clsx(LABEL, isActive ? LABEL_OPEN : LABEL_SHUT)}>
-                    {t(item.shortKey)}
-                  </span>
-                </Link>
-              );
-            })}
-          </nav>
-          <span data-testid="topnav-current" className="type-body whitespace-nowrap text-[var(--ink)] md:hidden">
+          <span data-testid="topnav-current" className="type-body whitespace-nowrap text-[var(--ink)]">
             {current ? t(current.shortKey) : ""}
           </span>
           <button
@@ -160,7 +129,6 @@ export function TopNav() {
                 );
               })}
             </nav>
-            <div className="type-caption mt-4 text-[var(--ink-muted)]">{t("topnav.poweredBy")}</div>
           </div>
         </div>
 

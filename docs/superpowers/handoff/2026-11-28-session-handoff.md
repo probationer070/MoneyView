@@ -44,46 +44,55 @@ avoid periods when short or tail risk is too large, and still follow trends like
 ## 2. Order the owner set ("순차적으로")
 
 1. ~~Commit the spec~~ (done, `982ec24`).
-2. **Top nav cleanup.** In progress. Not started in code. See §3.
+2. ~~Top nav cleanup~~ (done, see §3).
 3. **Loading vs no-data state.** When the server first starts, every page must say which of
    these it is in: loading / no data received yet / fetch failed (reason) / stale (as-of date).
    Today an empty screen made the owner think the stock data was lost. Root-cause first: which
    pages render empty while the backend is still filling caches. Use
    `superpowers:systematic-debugging`. It is not designed yet; it may take the light path if it is
    one component.
+   - **Phase 1 so far:** Market Overview shows `market.emptyTitle` ("시장 데이터가 없습니다 /
+     FastAPI 백엔드가 실행 중인지 확인하십시오") for both "backend not up yet" and "empty
+     response" (`InstrumentsPanel.tsx:30-31`, server fetch in `app/page.tsx`).
+   - **Background caches:** the backend fills caches in background tasks at startup
+     (`main.py` lifespan: stock_prewarm, signal, risk, news cycles).
+   - **Asked the owner (no answer yet):** which screen, what text, and whether it filled by itself
+     or needed a reload. Reproduce before fixing.
 4. **Board project.** Next: `superpowers:writing-plans` on the spec, then HARNESS stages 2-9.
    Spec §7 gives the task order: calc module, volatility data, `/detail` indicators, news, board
    storage and sync, then the `/board` page.
 
-## 3. Top nav cleanup — where it stopped
+## 3. Top nav cleanup — done (owner-approved inventory, 2026-11-28)
 
 - **Owner's words:** "상단 네비바에 필요없는 아이콘이 너무 많고 중복된 기능 같다. 수직 네비바를
-  펼치는 부분 말고는 다 없애자."
-- **Current bar** (`apps/web/components/ui/TopNav.tsx`, a shared surface, so the full suite runs):
-  - the logo;
-  - the icon row: 11 page icons, which duplicate the ☰ panel (`nav aria-label=topnav.primary`);
-  - ☰;
-  - `LanguageToggle`.
-- **Proposal** (told to the owner; no objection, not explicitly approved):
-  - remove the icon row;
-  - keep ☰;
-  - keep the logo and the current page name (`topnav-current`, today shown only below `md`), at
-    every width;
-  - **move the language toggle into the ☰ panel.** Removing it outright would leave no way to
-    switch ko/en.
-- **Blocker: HARNESS stage 3.** Existing assertions must change, and that needs **owner
-  approval of the inventory first**. Write the inventory, ask, then implement. Affected tests:
-  - `tests/e2e/topnav.spec.ts`: about 10 tests are built on the icon row. They are
-    at lines 39, 62, 76, 85, 101, 254, 261, 286, 292 and 312 (labels, hover reveal, focus reveal,
-    motion, 1280px fit, `primary(page)`). Line 221 is the language-toggle test, which moves into
-    the panel.
-  - `tests/e2e/risk-records.spec.ts:170`: navigates via the Primary nav link "Signal Records".
-  - `tests/e2e/events-page.spec.ts:38`: expects an "Events" link in `#app-topnav`. It would now be
-    inside the hidden panel.
-  - `#app-topnav` visibility (`paper-identity.spec.ts:9,39`) and the Menu button
-    (`sidebar-contrast.spec.ts:24`) are unaffected.
-  - **Orphans to remove with the row:** `LABEL*` classes; the `topnav.primary` catalog key (check
-    other users first).
+  펼치는 부분 말고는 다 없애자." Later: remove "Powered by FastAPI & Next.js", keep the language
+  toggle where it was, and remove the Next.js and TanStack corner icons.
+- **Result** (`apps/web/components/ui/TopNav.tsx`):
+  - the bar holds the logo, the current page name (`topnav-current`, now at every width), ☰ and
+    the language toggle (unchanged position);
+  - the 11-icon row is gone, along with `LABEL*`;
+  - the i18n keys `topnav.primary` and `topnav.poweredBy` are removed.
+- **Corner icons:** `next.config.ts` sets `devIndicators: false`, and `AppProvider.tsx` no longer
+  renders `ReactQueryDevtools`. The `@tanstack/react-query-devtools` dependency stays in
+  package.json, unused.
+- **Tests:**
+  - `topnav.spec.ts`: icon-row tests removed. New test "no page icon row". The language-toggle
+    test now checks `topnav-current` instead of the removed 주 메뉴 nav. The "Powered by"
+    assertion is inverted.
+  - `risk-records.spec.ts:170` and `events-page.spec.ts:38` navigate through ☰.
+  - **RED shown:** the original TopNav gives 11 links, where the test expects 0.
+  - **Mutation shown:** re-adding the caption fails the panel test. The file was restored and
+    checked with `cmp`.
+  - **Area specs:** 52 passed.
+  - **Full Playwright:** 1017 passed, 6 failed, 26 skipped. The 6 failures came from specs the
+    inventory missed (ERROR-LOG 2026-11-28): `cases`, `decisions`, `valuation`, `i18n`. After
+    the fix those four files pass (86). **The full suite has not been re-run since.** Re-run it
+    first next session.
+  - **Not owner-approved in advance:** the six later test edits, the caption inversion and the
+    two adapted tests in `topnav.spec.ts`. They were made under the owner's "do everything and
+    push" (2026-11-28). Confirm with the owner at acceptance.
+- **Side effect:** the owner's `next dev` on port 3000 was stopped to run Playwright (Next allows one
+  dev server per directory). Restart it with `scripts/start_local.ps1` or the desktop shortcut.
 
 ## 4. Working rules (unchanged, for a fresh session)
 

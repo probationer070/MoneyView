@@ -40,7 +40,7 @@ is deferred on data (see its entry).
 
 ### Track B: Board tab and ticker workbench (2026-11-28)
 Spec (owner-approved): `docs/superpowers/specs/2026-11-28-board-and-ticker-workbench-design.md`. Order set by owner:
-- [ ] Top nav cleanup (remove icon row; existing-test inventory awaits owner approval)
+- [x] Top nav cleanup: icon row, Powered-by caption, Next.js/TanStack corner badges removed (2026-11-28)
 - [ ] Loading vs no-data state on first server start
 - [ ] Board plan (writing-plans) and implementation, spec §7 steps 1-6
 

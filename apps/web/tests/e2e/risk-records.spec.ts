@@ -167,7 +167,10 @@ test("all three lists failing shows the table error", async ({ page }) => {
 test("the filters follow back/forward and nav links", async ({ page }) => {
   await open(page, "/alerts?kind=risk");
   await expect(rowsOf(page)).toHaveCount(3);
-  await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Signal Records" }).click();
+  await page.locator("#app-topnav").getByRole("button", { name: "Menu", exact: true }).click();
+  const navPanel = page.locator("#app-nav-panel");
+  await navPanel.getByRole("button", { name: "Signals", exact: true }).click();
+  await navPanel.getByRole("link", { name: "Signal Records" }).click();
   await expect(page).toHaveURL(/\/alerts$/);
   await expect(kindButton(page, "All")).toHaveAttribute("aria-pressed", "true");
   await expect(rowsOf(page)).toHaveCount(9);

@@ -10,7 +10,7 @@ export const en = {
     alerts: "Records",
   },
   navGroup: { market: "Markets", signals: "Signals", corporate: "Companies & Valuation", portfolio: "Portfolio" },
-  topnav: { primary: "Primary", full: "All pages", menu: "Menu", poweredBy: "Powered by FastAPI & Next.js" },
+  topnav: { full: "All pages", menu: "Menu" },
   common: {
     loading: "Loading…", retry: "Retry", unavailable: "Could not be loaded.",
     updatedAgo: "Updated {minutes} min ago", language: "Language",

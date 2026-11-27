@@ -10,7 +10,9 @@ test.describe("the decision log page", () => {
   test("the route renders and the sidebar links to it", async ({ page }) => {
     await mockDecisionsApi(page);
     await gotoDecisions(page);
-    await expect(page.getByRole("link", { name: /Decision Log/i })).toBeVisible();
+    // 2026-11-28: the top-bar icon row is gone; the link lives in the ☰ panel.
+    await page.locator("#app-topnav").getByRole("button", { name: "Menu", exact: true }).click();
+    await expect(page.locator("#app-nav-panel").getByRole("link", { name: /Decision Log/i })).toBeVisible();
   });
 
   test("each figure is labelled with its own basis, and the move names its period", async ({ page }) => {

@@ -13,7 +13,7 @@ export const ko: Messages = {
     alerts: "신호 기록",
   },
   navGroup: { market: "시장", signals: "신호", corporate: "기업·가치평가", portfolio: "포트폴리오" },
-  topnav: { primary: "주 메뉴", full: "전체 페이지", menu: "메뉴", poweredBy: "Powered by FastAPI & Next.js" },
+  topnav: { full: "전체 페이지", menu: "메뉴" },
   common: {
     loading: "불러오는 중…", retry: "다시 시도", unavailable: "불러오지 못했습니다.",
     updatedAgo: "{minutes}분 전 갱신", language: "언어",

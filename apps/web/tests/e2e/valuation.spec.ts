@@ -12,7 +12,9 @@ test.describe("the valuation tab", () => {
   test("the route renders and the sidebar links to it", async ({ page }) => {
     await mockValuationApi(page);
     await gotoValuation(page);
-    await expect(page.getByRole("link", { name: /Valuation/i })).toBeVisible();
+    // 2026-11-28: the top-bar icon row is gone; the link lives in the ☰ panel.
+    await page.locator("#app-topnav").getByRole("button", { name: "Menu", exact: true }).click();
+    await expect(page.locator("#app-nav-panel").getByRole("link", { name: /Valuation/i })).toBeVisible();
   });
 
   test("no ticker chosen shows a prompt, not an empty panel", async ({ page }) => {

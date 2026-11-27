@@ -4,12 +4,13 @@ import { mockMarketPageApi } from "./helpers/marketPageMock";
 test("switching to Korean relabels the nav, sets <html lang> and survives reload", async ({ page }) => {
   await mockMarketPageApi(page);
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(page.getByRole("link", { name: "Valuation" })).toBeVisible();
+  // 2026-11-28: the icon row is gone; the bar's page name carries the nav label.
+  await expect(page.getByTestId("topnav-current")).toHaveText("Market");
   await page.getByRole("button", { name: "한국어" }).click();
-  await expect(page.getByRole("link", { name: "가치평가" })).toBeVisible();
+  await expect(page.getByTestId("topnav-current")).toHaveText("시장");
   await expect(page.locator("html")).toHaveAttribute("lang", "ko");
   await page.reload();
-  await expect(page.getByRole("link", { name: "가치평가" })).toBeVisible();
+  await expect(page.getByTestId("topnav-current")).toHaveText("시장");
 });
 
 test.describe("ko browser", () => {
@@ -17,7 +18,7 @@ test.describe("ko browser", () => {
   test("defaults to Korean without a stored choice", async ({ page }) => {
     await mockMarketPageApi(page);
     await page.goto("/", { waitUntil: "domcontentloaded" });
-    await expect(page.getByRole("link", { name: "시장 개요" })).toBeVisible();
+    await expect(page.getByTestId("topnav-current")).toHaveText("시장");
   });
 });
 
@@ -59,10 +60,10 @@ test.describe("ko browser hydration", () => {
     });
     await mockMarketPageApi(page);
     await page.goto("/", { waitUntil: "domcontentloaded" });
-    await expect(page.getByRole("link", { name: "시장 개요" })).toBeVisible();
+    await expect(page.getByTestId("topnav-current")).toHaveText("시장");
     await expect(page.locator("html")).toHaveAttribute("lang", "ko");
     await page.reload({ waitUntil: "domcontentloaded" });
-    await expect(page.getByRole("link", { name: "시장 개요" })).toBeVisible();
+    await expect(page.getByTestId("topnav-current")).toHaveText("시장");
     expect(hydrationProblems).toEqual([]);
   });
 });
