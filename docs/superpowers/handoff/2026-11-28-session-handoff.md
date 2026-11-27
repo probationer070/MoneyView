@@ -1,7 +1,7 @@
 # Session handoff — 2026-11-28
 
 Read this first when continuing in a new session. Branch `renewal`. At writing, the last commit
-is `ad450f6` (the board spec). Owner language: Korean (reply in Korean; repo docs stay English
+is `982ec24` (the board spec). Owner language: Korean (reply in Korean; repo docs stay English
 unless the owner's material is Korean, as in the spec below).
 
 The previous handoff, [`2026-11-16-session-handoff.md`](2026-11-16-session-handoff.md), still
@@ -18,7 +18,7 @@ avoid periods when short or tail risk is too large, and still follow trends like
 
 **Design approved (2026-11-28):**
 [`docs/superpowers/specs/2026-11-28-board-and-ticker-workbench-design.md`](../specs/2026-11-28-board-and-ticker-workbench-design.md)
-(Korean, committed `ad450f6`).
+(Korean, committed `982ec24`).
 - **`/board`:** a new tab of saved tile boards (tickers and indicators), synced between PCs as a
   new records-sync kind.
 - **Double-click on a ticker tile:** opens `/detail/[ticker]`, which grows these additions:
@@ -43,7 +43,7 @@ avoid periods when short or tail risk is too large, and still follow trends like
 
 ## 2. Order the owner set ("순차적으로")
 
-1. ~~Commit the spec~~ (done, `ad450f6`).
+1. ~~Commit the spec~~ (done, `982ec24`).
 2. **Top nav cleanup.** In progress. Not started in code. See §3.
 3. **Loading vs no-data state.** When the server first starts, every page must say which of
    these it is in: loading / no data received yet / fetch failed (reason) / stale (as-of date).
