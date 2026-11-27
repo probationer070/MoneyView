@@ -118,6 +118,7 @@ sub-project and feeding an implementation plan.
 | `2026-09-20-records-peer-sync-design.md` | Peer sync for the owner's own records - valuation cases with their segments and narratives, decisions, events and categories, portfolio settings - whole-record last-writer-wins over the same cloud folder |
 | `plans/2026-09-20-records-peer-sync.md` | Task-by-task plan for records peer sync: shared peer_sync model, sync_uid and record_sync schema, kind registry, whole-record merge, record file, run_records_sync, wiring and the status line |
 | `plans/2026-09-18-watchlist-peer-sync.md` | Task-by-task plan for watchlist peer sync: pure merge model, defensive peer files, run_sync under one lock, status line; the neutral seed ships as a second PR merged only after both PCs sync |
+| `2026-11-28-board-and-ticker-workbench-design.md` | 보드 탭(`/board`, 저장되는 타일 보드)과 `/detail` 종목 작업 화면 확장: 이동평균·변동성 지표, 시장 변동성 패널, 이벤트·신호, 한/영 뉴스 필터와 "이벤트로 기록" |
 | `2026-09-24-cases-ui-design.md` | Track C2 UI: the Cases tab -- fork a stored case with stated reasons, see why it moved by Shapley, and simulate it over stated distributions, entirely on existing endpoints |
 | `plans/2026-09-24-cases-ui.md` | Task-by-task plan for the Cases tab: caseFields' one percent<->fraction conversion, the case list and detail routes, the fork form, the Shapley why-it-moved section, and the simulate section |
 | `plans/2026-10-12-design-system-formalization.md` | Task-by-task plan for the design-system formalization: tokens, paper migration, lint rules and the lock-down |
