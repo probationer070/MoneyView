@@ -89,6 +89,7 @@ but check `docs/architecture/` first for the authoritative system description.
 | File | Purpose |
 |---|---|
 | `2026-11-16-session-handoff.md` | State, owner-pending items, next work and working rules for the next session |
+| `2026-11-28-session-handoff.md` | Board/workbench spec approved; owner-set order (nav cleanup → loading state → board plan); nav test inventory pending |
 
 ## Design Specs (`docs/superpowers/specs/`)
 
